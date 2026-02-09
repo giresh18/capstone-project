@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using PolicyManagementApp.Services;
 using PolicyManagementApp.DTOs;
 using System.Threading.Tasks;
-
+using Microsoft.AspNetCore.Authorization;
 namespace PolicyManagementApp.Controllers
 {
     [ApiController]
@@ -36,6 +36,7 @@ namespace PolicyManagementApp.Controllers
         }
 
         // Admin views enrollments by status
+        [Authorize(Roles = "Admin")]
         [HttpGet("status/{status}")]
         public async Task<ActionResult> GetByStatus(string status)
         {
@@ -44,6 +45,7 @@ namespace PolicyManagementApp.Controllers
         }
 
         // Admin approves enrollment
+        [Authorize(Roles = "Admin")]
         [HttpPost("{id}/approve")]
         public async Task<ActionResult> Approve(int id)
         {
@@ -53,6 +55,7 @@ namespace PolicyManagementApp.Controllers
         }
 
         // Admin rejects enrollment
+        [Authorize(Roles = "Admin")]
         [HttpPost("{id}/reject")]
         public async Task<ActionResult> Reject(int id)
         {

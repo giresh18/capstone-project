@@ -27,13 +27,12 @@ namespace PolicyManagementApp.Controllers
         }
     }
 
-    [Authorize(Roles = "Admin")]
     [ApiController]
-    [Route("api/admin/users")]
-    public class AdminController : ControllerBase
+    [Route("api/users")]
+    public class UserController : ControllerBase
     {
         private readonly IUserService _userService;
-        public AdminController(IUserService userService) => _userService = userService;
+        public UserController(IUserService userService) => _userService = userService;
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserResponseDto>>> GetAllUsers()

@@ -4,6 +4,8 @@ using PolicyManagementApp.Services;
 using PolicyManagementApp.DTOs;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace PolicyManagementApp.Controllers
 {
@@ -12,11 +14,11 @@ namespace PolicyManagementApp.Controllers
     public class PolicyController : ControllerBase
     {
         private readonly IPolicyService _policyService;
-
         public PolicyController(IPolicyService policyService)
         {
             _policyService = policyService;
         }
+ 
 
         [HttpGet(Name = "GetPolicies")]
         public async Task<ActionResult<IEnumerable<Policy>>> GetPolicies()
@@ -50,6 +52,8 @@ namespace PolicyManagementApp.Controllers
             return Ok(result);
         }
 
+        // Admin endpoints
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<Policy>> CreatePolicy([FromBody] PolicyCreateDto dto)
         {
@@ -57,6 +61,8 @@ namespace PolicyManagementApp.Controllers
             return CreatedAtRoute("GetPolicyById", new { id = policy.Id }, policy);
         }
 
+        // Admin endpoints
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<ActionResult<Policy>> UpdatePolicy(int id, [FromBody] PolicyUpdateDto dto)
         {
@@ -65,6 +71,7 @@ namespace PolicyManagementApp.Controllers
             return Ok(updated);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeletePolicy(int id)
         {
